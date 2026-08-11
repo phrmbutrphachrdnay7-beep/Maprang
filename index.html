@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimi Bakery & Café - หอมกรุ่นความสุขในทุกคำที่กัด</title>
+    <!-- Google Fonts: Prompt สำหรับภาษาไทย และ Quicksand สำหรับตัวเลขอังกฤษสุดน่ารัก -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome สำหรับไอคอนสุดคิวท์ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS ตัวแปรสีและค่าพื้นฐานตามสไตล์ Material Design 3 (Pink Theme) */
+        :root {
+            --primary: #ff69b4;       /* Hot Pink / สีชมพูหลัก */
+            --primary-container: #ffebf2; 
+            --on-primary: #ffffff;
+            --secondary: #ffb6c1;     /* Light Pink / สีชมพูรอง */
+            --secondary-container: #fff0f3;
+            --surface: #fff9fb;
+            --surface-container: #ffffff;
+            --on-surface: #4a3b40;
+            --outline: #e8c5d0;
+            --shadow-sm: 0 4px 12px rgba(255, 105, 180, 0.08);
+            --shadow-md: 0 8px 24px rgba(255, 105, 180, 0.15);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--surface);
+            color: var(--on-surface);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        /* Header & Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--on-surface);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--secondary-container) 0%, #fff0f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #6e5b61;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: #ff52ab;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 105, 180, 0.3);
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 4px solid white;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--surface-container);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--on-surface);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: #8c737c;
+            font-size: 1.05rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: #6e5b61;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Product Section */
+        .products {
+            padding: 100px 0;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--surface-container);
+            border: 1px solid var(--outline);
+            color: var(--on-surface);
+            padding: 10px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--surface-container);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 182, 193, 0.25);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .product-img-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: #ffe6f0;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--on-surface);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-buy {
+            background-color: var(--primary-container);
+            color: var(--primary);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--surface-container);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--outline);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--on-surface);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            color: var(--primary);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background-color: var(--primary-container);
+            padding: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+        }
+
+        .contact-text h4 {
+            font-size: 1rem;
+            color: #8c737c;
+            margin-bottom: 4px;
+        }
+
+        .contact-text p, .contact-text span {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--outline);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #38292f;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: #c9b4bc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-grid, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-img {
+                height: 300px;
+            }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow-md);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navbar -->
+    <header class="glass-nav" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="logo-area">
+                <!-- โลโก้ร้าน (URL รูปภาพแนวขนมปังน่ารักสีชมพู) -->
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=150&auto=format&fit=crop&q=80" alt="Mimi Bakery Logo" class="logo-img">
+                <span class="logo-text">Mimi Bakery & Café</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">หน้าแรก</a></li>
+                <li><a href="#products">สินค้า</a></li>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>หอมกรุ่นความสุข <span>อบอวลความน่ารัก</span> ทุกวัน</h1>
+                <p>ร้านเบเกอรี่โฮมเมดสไตล์คิวท์ๆ คัดสรรวัตถุดิบพรีเมียม อบสดใหม่จากเตาทุกวัน เพื่อเติมความหวานให้วันพิเศษของคุณ</p>
+                <a href="#products" class="btn-primary">
+                    ดูสินค้าทั้งหมด <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-img-wrapper">
+                <!-- Banner หลัก (URL รูปภาพเบเกอรี่สวยงาม) -->
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&auto=format&fit=crop&q=80" alt="Mimi Bakery Banner" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>เกี่ยวกับเรา</h2>
+                <p>เรื่องราวความสุขผ่านความอร่อยสไตล์ Mimi Bakery</p>
+            </div>
+            <div class="about-grid">
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=600&auto=format&fit=crop&q=80" alt="About Mimi Bakery" class="about-img">
+                <div class="about-text">
+                    <h3>อบด้วยรัก เติมความสุขให้ทุกคำ</h3>
+                    <p>Mimi Bakery เกิดจากความตั้งใจที่จะส่งมอบขนมปังและเบเกอรี่โฮมเมดสูตรเฉพาะ ที่ไม่เพียงแต่อร่อยกลมกล่อม แต่ยังเต็มไปด้วยความใส่ใจในทุกขั้นตอนการทำ</p>
+                    <p>เราเลือกใช้แป้งสาลีนำเข้า เนยแท้บริสุทธิ์ และวัตถุดิบธรรมชาติ ปราศจากสารเสริมคุณภาพ เพื่อให้คุณลูกค้ามั่นใจได้ว่าทุกชิ้นคือความอร่อย ปลอดภัย และเต็มเปี่ยมด้วยรอยยิ้ม</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Product Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>สินค้าของเรา</h2>
+                <p>เลือกสรรขนมปังและเบเกอรี่อบสดใหม่ รสชาติละมุนลิ้น</p>
+            </div>
+
+            <!-- หมวดหมู่สินค้า (4 หมวด) -->
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+                <button class="filter-btn" data-filter="ครัวซองต์">ครัวซองต์</button>
+                <button class="filter-btn" data-filter="ขนมปังเนยสด">ขนมปังเนยสด</button>
+                <button class="filter-btn" data-filter="เค้ก & ทาร์ต">เค้ก & ทาร์ต</button>
+                <button class="filter-btn" data-filter="เครื่องดื่ม">เครื่องดื่ม</button>
+            </div>
+
+            <!-- แสดงสินค้าแบบ Card Grid Responsive (10 รายการ) -->
+            <div class="product-grid" id="productGrid">
+                <!-- สินค้าจะถูกเรนเดอร์ด้วย JavaScript ด้านล่าง -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>ติดต่อเรา</h2>
+                <p>แวะมาทักทายหรือสั่งความอร่อยส่งตรงถึงบ้านคุณได้เลย</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <a href="https://facebook.com/mimibakerycafe" target="_blank" class="contact-item">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <div class="contact-text">
+                            <h4>Facebook Page</h4>
+                            <p>Mimi Bakery & Café</p>
+                        </div>
+                    </a>
+                    <a href="https://line.me" target="_blank" class="contact-item">
+                        <i class="fa-brands fa-line"></i>
+                        <div class="contact-text">
+                            <h4>LINE Official</h4>
+                            <p>@mimibakery</p>
+                        </div>
+                    </a>
+                    <a href="tel:0891234567" class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="contact-text">
+                            <h4>เบอร์โทรศัพท์</h4>
+                            <p>089-123-4567</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="map-container">
+                    <!-- Google Map Embed ตัวอย่างตำแหน่งร้าน -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.5562725515286!2d100.5018!3d13.7563!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ1JzIyLjciTiAxMDAzMCcwNi41IkU!5e0!3m2!1sth!2sth!4v1620000000000!5m2!1sth!2sth" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="social-links">
+                <a href="https://facebook.com/mimibakerycafe" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://line.me" target="_blank"><i class="fa-brands fa-line"></i></a>
+                <a href="tel:0891234567"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 Mimi Bakery & Café. All Rights Reserved. Designed with 💖 for sweet lovers.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript ภายในไฟล์เดียวตามเงื่อนไข -->
+    <script>
+        // ข้อมูลสินค้าทั้ง 10 รายการ ขนมปัง/เบเกอรี่ ตกแต่งโทนสีชมพูน่ารัก
+        const productsData = [
+            {
+                id: 1,
+                name: "สตรอว์เบอร์รีครอฟเฟิลพรีเมียม",
+                price: 120,
+                category: "ครัวซองต์",
+                image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 2,
+                name: "ครัวซองต์อัลมอนด์โฮมเมด",
+                price: 95,
+                category: "ครัวซองต์",
+                image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 3,
+                name: "ขนมปังเนยสดหน้าตานุ่มฟู",
+                price: 65,
+                category: "ขนมปังเนยสด",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 4,
+                name: "ขนมปังไส้ครีมนมสดฮอกไกโด",
+                price: 75,
+                category: "ขนมปังเนยสด",
+                image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 5,
+                name: "เค้กสตรอว์เบอร์รีชอร์ตเค้ก",
+                price: 150,
+                category: "เค้ก & ทาร์ต",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 6,
+                name: "บลูเบอร์รีชีสทาร์ต",
+                price: 130,
+                category: "เค้ก & ทาร์ต",
+                image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 7,
+                name: "พิงค์พาสเทลมาการองเซ็ต",
+                price: 180,
+                category: "เค้ก & ทาร์ต",
+                image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 8,
+                name: "นมชมพูกุหลาบละมุนลิ้น",
+                price: 85,
+                category: "เครื่องดื่ม",
+                image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 9,
+                name: "ชาไทยเย็นสูตรพรีเมียม",
+                price: 80,
+                category: "เครื่องดื่ม",
+                image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 10,
+                name: "ครัวซองต์เนยสดแท้ฝรั่งเศส",
+                price: 85,
+                category: "ครัวซองต์",
+                image: "https://images.unsplash.com/photo-1621236378699-8599fd6835de?w=600&auto=format&fit=crop&q=80"
+            }
+        ];
+
+        // เรนเดอร์รายการสินค้าลงใน Grid
+        const productGrid = document.getElementById('productGrid');
+
+        function renderProducts(filter = 'all') {
+            productGrid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? productsData 
+                : productsData.filter(p => p.category === filter);
+
+            if(filteredProducts.length === 0) {
+                productGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #8c737c; padding: 40px;">ไม่พบสินค้าในหมวดหมู่นี้</p>`;
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                        <span class="product-badge">${product.category}</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-footer">
+                            <span class="product-price">฿${product.price}</span>
+                            <button class="btn-buy" onclick="orderProduct('${product.name}')">
+                                <i class="fa-solid fa-cart-shopping"></i> สั่งซื้อ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        // ฟังก์ชันเมื่อกดปุ่มสั่งซื้อ (Interactive เล็กน้อย แจ้งเตือนสไตล์น่ารัก)
+        function orderProduct(productName) {
+            alert(`💖 ขอบคุณที่สนใจ "${productName}" ค่ะ!\nกรุณาติดต่อสั่งซื้อผ่านทาง LINE Official (@mimibakery) หรือโทร 089-123-4567 ได้เลยนะคะ`);
+        }
+
+        // จัดการ Filter ตามหมวดหมู่สินค้า
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const category = button.getAttribute('data-filter');
+                renderProducts(category);
+            });
+        });
+
+        // Hamburger Menu สำหรับมือถือ Responsive
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // ปิดเมนูปิดมือถือเมื่อคลิกลิงก์
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.querySelector('i').classList = 'fa-solid fa-bars';
+            });
+        });
+
+        // โหลดสินค้าทั้งหมดเริ่มต้นเมื่อเปิดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+        });
+    </script>
+</body>
+</html>
